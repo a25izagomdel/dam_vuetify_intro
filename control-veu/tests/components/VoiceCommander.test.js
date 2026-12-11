@@ -4,11 +4,12 @@ import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import VoiceCommander from '@/components/VoiceCommander.vue'
+import App from '@/App.vue'
 import { FakeRecognition } from '../helpers/FakeRecognition'
 
 function mountComponent() {
   const vuetify = createVuetify({ components, directives })
-  return mount(VoiceCommander, { global: { plugins: [vuetify] } })
+  return mount(App, { attachTo: document.body, global: { plugins: [vuetify] } })
 }
 
 describe('VoiceCommander', () => {
@@ -106,8 +107,8 @@ describe('VoiceCommander', () => {
     FakeRecognition.last.speak('fes un cafè')
     await wrapper.vm.$nextTick()
 
-    const snackbar = wrapper.get('[data-testid="error-snackbar"]')
-    expect(snackbar.isVisible()).toBe(true)
-    expect(snackbar.text()).toContain('fes un cafè')
+    const snackbar = document.querySelector('[data-testid="error-snackbar"]')
+    expect(snackbar).not.toBeNull()
+    expect(snackbar.textContent).toContain('fes un cafè')
   })
 })

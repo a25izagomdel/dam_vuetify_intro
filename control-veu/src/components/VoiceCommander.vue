@@ -41,8 +41,8 @@ function execute(text) {
     default:
       uiMessage.value = `Comanda no reconeguda: "${command.text}"`
       statusColor.value = 'warning'
+      snackbarMessage.value = command.text
       snackbar.value = true
-      snackbarMessage.value = uiMessage.value
   }
 }
 
