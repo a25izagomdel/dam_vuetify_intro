@@ -1,6 +1,4 @@
 <script setup>
-import { ref } from 'vue'
-
 let props= defineProps([ 'voteCount', 'id'])
 let emit=defineEmits(['votar'])
 

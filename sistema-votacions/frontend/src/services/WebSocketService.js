@@ -37,12 +37,12 @@ class WebSocketService {
       console.error('WebSocket no esta conectado.');
     }
   }
-
   disconnect() {
     if (this.socket) {
       this.socket.close();
     }
   }
 }
+
 
 export default WebSocketService;

@@ -5,7 +5,7 @@ import {  useRouter } from 'vue-router'
 const route = useRouter()
 import { useAppStore } from '@/stores/app'
 import botoVotar from '@/components/botoVotar.vue'
-import { onMounted } from 'vue'
+import { onMounted, onUnmounted } from 'vue'
 
 import WebSocketService from '@/services/WebSocketService';
 let wsService;
@@ -26,9 +26,15 @@ onMounted(() => {
       wsService.connect();
     })
 
+onUnmounted(()=>{
+  if(wsService){
+    wsService.disconnect();
+    }
+});
+
 function gestioVot(id){
   console.log("vot")
-  if (id !== -1) {
+  if (id !== -1 && wsService) {
     console.log('El padre diu Vot enviat a ' + id)
     wsService.sendVote(id);
   }
